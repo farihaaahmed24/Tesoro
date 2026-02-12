@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Plans with You 💕</title>
+
+  <style>
+    body {
+      background: linear-gradient(#ffe6f0, #fff);
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      padding: 40px;
+      overflow-x: hidden;
+    }
+
+    /* 🌻 Sunflower Flow */
+    .sunflower {
+      position: fixed;
+      top: -100px;
+      font-size: 30px;
+      animation: fall linear infinite;
+      opacity: 0.7;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-100px) translateX(0) rotate(0deg);
+      }
+      100% {
+        transform: translateY(110vh) translateX(50px) rotate(360deg);
+      }
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      max-width: 430px;
+      margin: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card.show { opacity: 1; }
+
+    h1 { color: #ff69b4; }
+
+    button {
+      background: #ff69b4;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 6px;
+    }
+
+    button:hover { background: #ff85c1; }
+
+    .hidden { display: none; }
+
+    img {
+      width: 220px;
+      margin-top: 15px;
+      border-radius: 20px;
+    }
+
+    .gift {
+      font-size: 80px;
+      cursor: pointer;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      50% { transform: translateY(-10px); }
+    }
+
+    .kinder-img {
+      width: 200px;
+      background: white;
+      padding: 10px;
+      border-radius: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      margin-top: 10px;
+    }
+
+    .poem {
+      margin-top: 15px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #555;
+      font-style: italic;
+      min-height: 90px;
+    }
+
+    .hug {
+      font-size: 50px;
+      animation: hug 1s ease forwards;
+      margin-top: 15px;
+    }
+
+    @keyframes hug {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    textarea {
+      width: 80%;
+      padding: 8px;
+      margin-top: 10px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-family: inherit;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🌻 Sunflowers -->
+  <div class="sunflower" style="left:10%; animation-duration:14s;">🌻</div>
+  <div class="sunflower" style="left:30%; animation-duration:18s;">🌻</div>
+  <div class="sunflower" style="left:50%; animation-duration:16s;">🌻</div>
+  <div class="sunflower" style="left:70%; animation-duration:20s;">🌻</div>
+  <div class="sunflower" style="left:90%; animation-duration:15s;">🌻</div>
+
+  <!-- Background music -->
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card show" id="card">
+
+    <!-- STEP 1 -->
+    <div id="step1">
+      <h1>Hey You 💖</h1>
+      <p>Do you wanna make some cute plans together? 🥺✨</p>
+      <button onclick="startMusic(); go('plans')">YESSS 💕</button>
+      <button onclick="reply.innerText='I’ll wait anyway 😌💗'">Maybe 🙈</button>
+      <p id="reply"></p>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="plans" class="hidden">
+      <h1>Choose one 🥰</h1>
+      <button onclick="movie()">🎬 Movie Night</button>
+      <button onclick="go('cook')">🍳 Cooking</button>
+      <button onclick="go('hangout')">🎉 Hangout</button>
+      <button onclick="go('paint')">🎨 Paint</button>
+    </div>
+
+    <div id="movie" class="hidden">
+      <p>You won’t come anyway 😔</p>
+      <button onclick="go('gift')">Okay 💗</button>
+    </div>
+
+    <div id="cook" class="hidden">
+      <p>Let’s make cake? 🎂</p>
+      <button onclick="go('gift')">Yes 💕</button>
+      <button onclick="go('gift')">No 🙈</button>
+    </div>
+
+    <div id="hangout" class="hidden">
+      <p>Do you have a place in your mind? 🌸</p>
+      <button onclick="showOpinion()">Yes 💖</button>
+      <button onclick="go('girl')">No 😅</button>
+
+      <div id="opinionBox" class="hidden">
+        <textarea placeholder="Type your cute plan here..."></textarea>
+        <br>
+        <button onclick="go('girl')">Send 💌</button>
+      </div>
+    </div>
+
+    <div id="paint" class="hidden">
+      <p>Let’s paint together 🎨💗</p>
+      <button onclick="go('gift')">Yesss ✨</button>
+    </div>
+
+    <div id="gift" class="hidden">
+      <h1>Open your gift 🎁</h1>
+      <div class="gift" onclick="openGift()">🎁</div>
+
+      <div id="kinderBox" class="hidden">
+        <img src="kinder.jpg" class="kinder-img">
+        <p>Have some water 💧 and medicine 💊</p>
+        <button onclick="go('girl')">Next 💕</button>
+      </div>
+    </div>
+
+    <div id="girl" class="hidden">
+      <img src="girl.png">
+      <p id="poemText" class="poem"></p>
+      <button onclick="go('thanks')">Next 🌻</button>
+    </div>
+
+    <div id="thanks" class="hidden">
+      <h1>Thank you 💗</h1>
+      <p>
+        Thanks, battery 💜 for always being there and making me smile…  
+        <br>Sorry for my everyday little headache 😅  
+        <br><br>
+        From ur <b>Purple Chosma (Tesoro)</b> 💖
+      </p>
+      <div class="hug">🤗</div>
+    </div>
+
+  </div>
+
+  <script>
+    function go(id) {
+      document.querySelectorAll('.card > div').forEach(d => d.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      if (id === 'girl') typePoem();
+    }
+
+    function movie() { go('movie'); }
+    function openGift() { document.getElementById('kinderBox').classList.remove('hidden'); }
+
+    function startMusic() {
+      const music = document.getElementById("bgMusic");
+      music.volume = 0.5;
+      music.play();
+    }
+
+    const poemLines = [
+      "She walks in quietly,",
+      "like a blessing the heart didn’t ask for,",
+      "yet needed all along.",
+      "",
+      "A little sunshine in human form,",
+      "soft enough to heal,",
+      "bright enough to stay. 🌻"
+    ];
+
+    function typePoem() {
+      const el = document.getElementById("poemText");
+      el.innerHTML = "";
+      let i = 0;
+      function next() {
+        if (i < poemLines.length) {
+          el.innerHTML += poemLines[i] + "<br>";
+          i++;
+          setTimeout(next, 600);
+        }
+      }
+      next();
+    }
+
+    function showOpinion() {
+      document.getElementById('opinionBox').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>
+
+
